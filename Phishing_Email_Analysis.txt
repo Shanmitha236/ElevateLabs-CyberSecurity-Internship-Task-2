@@ -1,0 +1,101 @@
+# Task 2 – Phishing Email Analysis
+
+## 1. Objective
+
+The objective of this task is to analyse a suspicious email and identify phishing indicators by examining its sender information, email content, URLs, headers, attachments and language.
+
+## 2. Sample Email Details
+
+- **Display Name:** Microsoft Account Team
+- **Sender:** noreply@microsoftonline-verify.com
+- **Subject:** [Action Required] Unusual sign-in activity on your account
+- **Date:** February 6, 2026
+- **Recipient:** Redacted for privacy
+
+## 3. Sender Analysis
+
+- The sender claims to represent the Microsoft Account Team.
+- The domain `microsoftonline-verify.com` is not Microsoft's official domain.
+- The domain imitates Microsoft's branding.
+- SPF, DKIM and DMARC authentication all returned FAIL.
+
+**Finding:** The sender information contains strong indicators of impersonation.
+
+## 4. Email Body Analysis
+
+- The email claims unusual sign-in activity was detected.
+- It mentions Russia as the suspicious sign-in location.
+- It asks the recipient to secure their account immediately.
+- It includes a "Review recent activity" button.
+- Microsoft branding is used to create trust.
+
+**Finding:** The email uses fear and urgency to influence the recipient into taking immediate action.
+
+## 5. URL Analysis
+
+**Suspicious URL:** `https://bit.ly/3vF9xKz`
+
+- The URL uses the Bitly shortening service.
+- The actual destination is hidden.
+- The URL does not visibly belong to Microsoft's official domain.
+- The link is presented as an account-security action button.
+
+**Finding:** The shortened URL is suspicious and should not be opened without independent verification.
+
+## 6. Email Header Analysis
+
+**Tool Used:** Google Admin Toolbox – Messageheader
+
+### Authentication Results
+
+ Authentication   Result 
+
+ SPF 		   FAIL 
+ DKIM    	   FAIL 
+ DMARC             FAIL 
+
+### Routing Information
+
+- Sending server: `vps-291847.contabo.net`
+- Sending IP: `178.238.225.91`
+- Receiving server: `mx.google.com`
+- Protocol: ESMTPS
+- Delivery delay: 4 seconds
+
+**Finding:** All three email authentication checks failed. The sender domain and sending infrastructure also warrant further investigation.
+
+## 7. Attachment Analysis
+
+The provided email content does not indicate a conventional downloadable file attachment.
+
+An embedded image reference using `cid:microsoft-logo` appears in the HTML content.
+
+**Finding:** No conventional file attachment was identified in the supplied sample.
+
+## 8. Grammar and Spelling Analysis
+
+- The email uses generally correct English grammar.
+- No major spelling mistakes were identified.
+- Phrases such as "Action Required" create urgency.
+- The message uses fear-based language to encourage immediate action.
+
+**Finding:** The email uses professional-looking language to appear legitimate, while its urgency-based wording supports the phishing attempt.
+
+## 9. Phishing Indicators Identified
+
+1. Unofficial Microsoft-like sender domain.
+2. SPF authentication failure.
+3. DKIM authentication failure.
+4. DMARC authentication failure.
+5. Suspicious shortened URL.
+6. Urgency-based subject line.
+7. Fear-based account security warning.
+8. Impersonation of Microsoft branding.
+
+## 10. Conclusion
+
+The analysed email contains multiple phishing indicators, including an unofficial sender domain, failed email authentication checks, a suspicious shortened URL and urgency-based messaging.
+
+These characteristics strongly suggest that the email is a phishing attempt designed to manipulate recipients into clicking a potentially malicious link.
+
+Users should avoid clicking suspicious links, should never provide credentials through unverified pages, and should verify account-security alerts through the official Microsoft website or application.
